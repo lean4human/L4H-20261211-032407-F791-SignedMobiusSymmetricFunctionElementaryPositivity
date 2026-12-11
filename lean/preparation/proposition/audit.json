@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A graph on no vertices has no components and the resulting natural degree is zero.",
+      "clause": "finite-graph",
+      "conclusion": "The vertex and component counts determine the degree used in the requested sign and basis.",
+      "definitions": "A component is the set of vertices reachable from a vertex, counted once as a finite set.",
+      "dependencies": "Mathlib supplies simple graphs, reachability and finite sets for the target construction.",
+      "hypotheses": "The graph may have multiple components and no connectivity or chordality hypothesis is added.",
+      "nonvacuity": "Each finite graph can be relabelled onto its vertex count, so every finite isomorphism class occurs.",
+      "quantifiers": "Each natural vertex count and each simple graph on that vertex set are universally quantified.",
+      "scope_and_credit": "Section 2 takes finite graphs and Conjecture 6.21 part 1 includes all such graphs. The poset uses induced connectivity, which depends only on simple adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton weights are zero. With no vertices the only admissible weighted partition is empty.",
+      "clause": "weighted-partitions",
+      "conclusion": "The filter enumerates all weighted bond partitions in the retained colors with these properties.",
+      "definitions": "Weights are weak compositions of the size of the block minus one, kept in finitely many colors.",
+      "dependencies": "Sections 5.1 and 5.2 justify finite colors. Each valid coordinate is at most the vertex count, so the finite entry type loses no weight.",
+      "hypotheses": "Blocks are nonempty, induce connected subgraphs and distinct weighted blocks have disjoint vertex sets.",
+      "nonvacuity": "The singleton partition is admissible for every graph because each singleton is connected.",
+      "quantifiers": "Every candidate finite set of weighted blocks is checked, and every vertex lies in a block.",
+      "scope_and_credit": "The weighted bond partitions are those defined by González D’León and Wachs in Section 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal underlying partitions give equality on each weight for comparable elements because the coordinate totals agree.",
+      "clause": "refinement",
+      "conclusion": "The sum in each lower coordinate is bounded above by the corresponding upper coordinate.",
+      "definitions": "The filtered sum collects precisely the lower blocks contained in the given upper block.",
+      "dependencies": "All sums and inequalities are in the natural numbers after taking the values of finite coordinates.",
+      "hypotheses": "For admissible partitions disjointness and coverage mean those lower blocks partition the upper block.",
+      "nonvacuity": "Zero singleton weights satisfy the inequalities beneath every admissible weighted partition.",
+      "quantifiers": "For every lower block there is a containing upper block, and the inequality holds for each upper block and each color.",
+      "scope_and_credit": "The direction and the coordinatewise comparison agree with the order on page 29 of Section 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In an edgeless graph the bottom is already the unique maximal element, including the empty graph.",
+      "clause": "extremal-partitions",
+      "conclusion": "A partition is maximal exactly when its underlying blocks are the entire connected components.",
+      "definitions": "The bottom has zero weights, and the filter compares the underlying blocks with all reachability classes.",
+      "dependencies": "Proposition 5.2 identifies the product over components, and comparison with the same underlying partition forces identical weights.",
+      "hypotheses": "Blocks are connected, and for every component their weights can be added with a nonnegative increment to reach the prescribed total.",
+      "nonvacuity": "One can put the required weight for each component in a single available color, producing a maximal element.",
+      "quantifiers": "All vertices contribute singletons to the bottom, and all admissible partitions are tested for maximality.",
+      "scope_and_credit": "The extrema are those of Section 5.1 and Proposition 5.2 for arbitrary finite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty graph the bottom value is already correct at step zero, and all positive step counts preserve it.",
+      "clause": "incidence-mobius",
+      "conclusion": "The iteration equals the incidence value from the bottom once the step count is at least the rank, which is bounded by the vertex count.",
+      "definitions": "At the bottom the value is one. Elsewhere the update is the negative sum of the previous values of strict predecessors.",
+      "dependencies": "Equation 2.1 gives the recurrence. Each predecessor of an element supported in the retained colors has zero weight outside those colors.",
+      "hypotheses": "Strict refinement has more blocks, since weights cannot change along a comparison with the same underlying partition.",
+      "nonvacuity": "Rank one has the bottom as its only predecessor, so the update produces minus one at such an element.",
+      "quantifiers": "The iteration gives a value at every admissible partition, counting all its strict predecessors.",
+      "scope_and_credit": "The recurrence supplies the coefficient associated with each maximal element in the original definition of the symmetric function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph contributes only the bottom term and has constant polynomial one.",
+      "clause": "mobius-symmetric-function",
+      "conclusion": "The polynomial is the specialization of the original Möbius symmetric function to the vertex count plus one variables.",
+      "definitions": "The exponent for a color sums all its block weights. The integer incidence value multiplies the resulting monomial.",
+      "dependencies": "Section 5.2 on pages 31 and 32 gives the monomial formula, homogeneity and its finite variable specialization.",
+      "hypotheses": "Terms surviving specialization use only retained colors, and Proposition 5.3 preserves their bottom interval values.",
+      "nonvacuity": "For a graph consisting of a single edge, the specialized function is minus the sum of the retained variables.",
+      "quantifiers": "The outer sum runs over every maximal weighted partition and the product uses every retained color.",
+      "scope_and_credit": "This is the invariant named in Conjecture 6.21 part 1, defined by the original authors in Section 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique partition of zero has no parts, and its elementary basis element is the empty product one.",
+      "clause": "elementary-basis",
+      "conclusion": "Multiplying the elementary polynomials to the indicated multiplicities gives the specialized basis element.",
+      "definitions": "The elementary polynomial of a given degree is the sum of products over subsets of variables of that cardinality.",
+      "dependencies": "In fixed degree the specialized monomial symmetric functions have disjoint nonempty supports when there are at least as many variables as the degree.",
+      "hypotheses": "Each part size and multiplicity is at most the degree, which is bounded by the number of vertices.",
+      "nonvacuity": "Every partition of the degree has length at most that degree, so its monomial symmetric function survives specialization.",
+      "quantifiers": "Each partition of the degree corresponds to one multiplicity vector indexed by positive part sizes.",
+      "scope_and_credit": "The elementary basis is the one referenced by the original authors on page 37 and in Conjecture 6.21 part 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the only coefficient can be chosen to be one, including for the empty graph and edgeless graphs.",
+      "clause": "signed-expansion",
+      "conclusion": "The requested equality expands the signed Möbius symmetric function with nonnegative integer coefficients.",
+      "definitions": "The sign uses the vertex count minus the component count. The basis products are formed with the corresponding partition multiplicities.",
+      "dependencies": "The integral elementary basis and injective specialization identify the finite-variable equality with the original equality in both directions.",
+      "hypotheses": "Only partitions of the stated degree enter the sum, with enough variables to determine the original homogeneous identity.",
+      "nonvacuity": "Graphs with cycles and arbitrary components remain in scope, and natural-valued coefficients impose a genuine positivity constraint.",
+      "quantifiers": "For each universally quantified graph a single family assigns a natural number to each encoded integer partition of the degree.",
+      "scope_and_credit": "The original conjecture is part 1 on page 49. Part 2 also quantifies a subgraph and asks for positivity of a difference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4afa6fa2e7efaa0f7f357dd06f7dde77da759e28b1eea9c46784ad894cd00b15",
+  "repository": "lean4human/L4H-20261211-032407-F791-SignedMobiusSymmetricFunctionElementaryPositivity",
+  "reviewer_operation": "site-review-D5VTEQMDI5p_aicLS-iez8m9T9bepG6_CAbg4rdpRMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.21 part 1 is an explicit universal assertion on page 49. Sections 2, 5.1, 5.2 and 5.4 supply the graph domain, weighted bond poset, incidence recurrence and elementary basis meaning. The stabilized recurrence yields the incidence values on every partition and the retained colors preserve every coefficient of the homogeneous degree. This accounts for the whole claim, including disconnected graphs and degree zero. The first part carries its own original attribution and the paper records its separate computational check.",
+  "source_digest": "65731fd0769c818dfad0a65ad2809e5c756621e84c5347b4d28b76c6576007c7",
+  "target_id": "proposition"
+}
