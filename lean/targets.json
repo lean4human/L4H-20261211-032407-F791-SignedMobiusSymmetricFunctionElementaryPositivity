@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032407-F791-SignedMobiusSymmetricFunctionElementaryPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite simple graph $G$ with $n$ vertices and $k$ connected components, let $d=n-k$. For each integer partition $\\lambda$ of $d$, there is a coefficient $c_\\lambda\\in\\mathbb{Z}_{\\ge 0}$, and these coefficients satisfy\n$$\n(-1)^d M_G(\\mathbf{x})=\\sum_{\\lambda\\vdash d} c_\\lambda e_\\lambda(\\mathbf{x}).\n$$",
+          "title": "Elementary positivity of the signed Möbius symmetric function of a graph",
+          "value": "The conjecture asks whether the elementary basis positivity proved for chordal graphs extends to all finite graphs."
+        },
+        "zh": {
+          "statement": "任取有限简单图 $G$，设它有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。对 $d$ 的每个整数分拆 $\\lambda$，存在系数 $c_\\lambda\\in\\mathbb{Z}_{\\ge 0}$，使这些系数满足\n$$\n(-1)^d M_G(\\mathbf{x})=\\sum_{\\lambda\\vdash d} c_\\lambda e_\\lambda(\\mathbf{x}).\n$$",
+          "title": "图的带符号莫比乌斯对称函数的初等正性",
+          "value": "该猜想询问弦图上已证的初等对称函数基底正性是否可推广到所有有限图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 6.21, part 1, on page 49 of the first arXiv version. The Möbius symmetric function is defined in Section 5.2 on pages 31 and 32.",
+        "path": "README.md",
+        "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in Corollary 6.19.",
+        "revision": "ff70f2ecb81b0bc9461038fa2b4a267009ca0ae6",
+        "sha256": "65731fd0769c818dfad0a65ad2809e5c756621e84c5347b4d28b76c6576007c7"
+      },
+      "state": "preparing",
+      "target_digest": "89f61c4f215903ba918e8a6176fd5c056967ed725fd33e23fecbf5d66e78c296"
+    }
+  }
 }
