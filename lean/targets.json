@@ -24,6 +24,30 @@
           "value": "该猜想询问弦图上已证的初等对称函数基底正性是否可推广到所有有限图。"
         }
       },
+      "review": {
+        "boundary_cases": "With no vertices or edges the singleton partition is also maximal and the degree is zero. The empty-product basis vector and the Möbius sum both equal one.",
+        "correspondence": {
+          "conclusion": "The target asserts one family of nonnegative integer coefficients giving the full signed homogeneous expansion in the elementary basis.",
+          "correspondence": "Proposition 5.3 and the specialization on page 32 give the finite-variable polynomial. Monomial symmetric functions of the degree remain independent because the number of retained variables exceeds the degree.",
+          "definitions": "Sections 5.1 and 5.2 specify connected weighted blocks, their refinement, the extremal elements and the sum of incidence values times monomials.",
+          "hypotheses": "The target quantifies every finite graph by relabeling its vertices onto a finite initial segment and includes disconnected graphs.",
+          "reviewer": "site-review-D5VTEQMDI5p_aicLS-iez8m9T9bepG6_CAbg4rdpRMM",
+          "scope": "The result is the separately numbered first part of Conjecture 6.21, equivalent to extending the alternating positivity conclusion of Theorem 7.2 to all graphs.",
+          "source_statement": "Conjecture 6.21 part 1 on page 49 asserts elementary basis nonnegativity of the signed Möbius symmetric function of every finite graph."
+        },
+        "dependencies": "The target imports Mathlib. The identification with the paper uses the incidence recurrence, the component poset decomposition, the finite-variable specialization and injectivity on the relevant homogeneous degree.",
+        "domains": "Vertices are finite and weights are nonnegative. Each graph has one more available color than vertices. The polynomial coefficient ring is the integers and the expansion coefficients are natural numbers.",
+        "evidence": {
+          "audit_sha256": "06e2c66fefb525dc4bc982b2d84d215f36d704ee5da8bb241d5ebf8b347ba7bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4afa6fa2e7efaa0f7f357dd06f7dde77da759e28b1eea9c46784ad894cd00b15"
+        },
+        "nonvacuity": "The weighted partition set always contains the bottom and a maximal weighted partition. The full quantification includes arbitrary nonchordal graphs and the required basis coefficients are constrained to be nonnegative.",
+        "preparer": "site-publication-ff70f2ecb81b0bc9461038fa2b4a267009ca0ae6",
+        "reviewer": "site-review-D5VTEQMDI5p_aicLS-iez8m9T9bepG6_CAbg4rdpRMM",
+        "source_sha256": "65731fd0769c818dfad0a65ad2809e5c756621e84c5347b4d28b76c6576007c7",
+        "target_digest": "89f61c4f215903ba918e8a6176fd5c056967ed725fd33e23fecbf5d66e78c296"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "ff70f2ecb81b0bc9461038fa2b4a267009ca0ae6",
         "sha256": "65731fd0769c818dfad0a65ad2809e5c756621e84c5347b4d28b76c6576007c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89f61c4f215903ba918e8a6176fd5c056967ed725fd33e23fecbf5d66e78c296"
     }
   }
