@@ -32,11 +32,11 @@
         "locator": "Conjecture 6.21, part 1, on page 49 of the first arXiv version. The Möbius symmetric function is defined in Section 5.2 on pages 31 and 32.",
         "path": "README.md",
         "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in Corollary 6.19.",
-        "revision": "b946419c7c6b3452487a4d733c9523c81200d27c",
-        "sha256": "9ef0f1eaf55f1f9b426a910e950dc085c25b8df1dc4a43006880b96e31f94bea"
+        "revision": "8383747dbc69849c1f36054f9b88d1f940180760",
+        "sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23"
       },
       "state": "preparing",
-      "target_digest": "11ecfeccd4d7fdd38ad12f7ecb46e92449e518914bfcca815834c44704844d2d"
+      "target_digest": "5c135439ae50c5f8d4e610fddecdc684bb22540954254a225f9d983caaafe89c"
     }
   }
 }
