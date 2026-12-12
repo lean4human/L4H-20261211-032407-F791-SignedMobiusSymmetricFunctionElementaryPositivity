@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set yields zero components. A disconnected graph contributes each nonempty reachability class once.",
+      "clause": "finite-graphs",
+      "conclusion": "The graph and its component count determine the degree in the signed elementary expansion required for each graph.",
+      "definitions": "A component is exactly the set of vertices reachable from any one of its vertices, counted once as a finite set.",
+      "dependencies": "The vertex and reachability types come from Mathlib. The target constructs the component collection from its defining property.",
+      "hypotheses": "Every finite simple graph can be relabeled on the finite ordinal of its cardinality. Connectedness and the poset construction are invariant under relabeling.",
+      "nonvacuity": "Paths, cycles without chords, disconnected graphs and edgeless graphs all belong to the quantified domain.",
+      "quantifiers": "The universal binders range over every natural vertex count and every simple graph on that labeled vertex set.",
+      "scope_and_credit": "The graph universe belongs to González D’León and Wachs, Conjecture 6.21 part one, page 49 of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton must carry only zeros. For zero vertices the only allowed weighted partition has no blocks.",
+      "clause": "weighted-partitions",
+      "conclusion": "Coverage and disjointness give the underlying partition. The block filter produces exactly the finite color specialization of Section Five.",
+      "definitions": "Each nonempty block induces a connected subgraph and bears nonnegative weights summing to its size minus one.",
+      "dependencies": "The definition uses induced graph connectedness and finite set operations from Mathlib. Weight vectors may be extended by zeros.",
+      "hypotheses": "With the chosen coordinates retained, each weight is at most the sum of its block weights, which is at most the graph vertex count.",
+      "nonvacuity": "The partition into singletons with zero weights belongs to the filter for every graph.",
+      "quantifiers": "The filter tests coverage at every vertex, connectedness and weights at each block, and disjointness for every pair of distinct blocks.",
+      "scope_and_credit": "Sections 5.1 and 5.2 of the authors’ paper define the weighted blocks and their use in the Möbius symmetric function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the underlying blocks agree, their matching weight totals force equality whenever the coordinate inequalities hold.",
+      "clause": "weighted-order",
+      "conclusion": "The two tests recover the authors’ direction of refinement and the componentwise dominance of the upper weight.",
+      "definitions": "The order refines the underlying partition and compares the sum of the contained lower weights to the upper weight coordinate by coordinate.",
+      "dependencies": "The coordinate comparisons use natural numbers. Padding with zeros preserves both refinement and weight comparisons.",
+      "hypotheses": "The ordering is used on valid weighted partitions of the same graph, where coverage makes the lower blocks inside each upper block partition it.",
+      "nonvacuity": "The zero weighted singleton partition lies below every valid partition, and strict steps occur for graphs with an edge.",
+      "quantifiers": "Every lower block must lie in an upper block. The dominance inequality ranges over all upper blocks and all retained coordinates.",
+      "scope_and_credit": "The order is the authors’ definition on page 29, restricted to connected blocks as specified on page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph gives the empty bottom partition and its value is one at stage zero. A singleton graph has rank zero as well.",
+      "clause": "bottom-and-mobius",
+      "conclusion": "A value at rank j stabilizes after j iterations. The bound by the vertex count makes the value used by the target the incidence Möbius coefficient.",
+      "definitions": "The bottom has one singleton per vertex and zero weights. Its value is one, and other values are negative sums over strict predecessors.",
+      "dependencies": "The rank bound and incidence recurrence justify the finite iteration. Section 5.1 identifies the minimum and gives the poset rank bound.",
+      "hypotheses": "Each strict step changes the underlying partition, since equal blocks and comparable weights force equal weights. Rank therefore falls strictly on descent.",
+      "nonvacuity": "For a graph consisting of one edge, the merged block has rank one and the iteration gives minus one for each allowed unit weight.",
+      "quantifiers": "The recurrence uses every strictly lower valid partition for each partition at which the Möbius coefficient is evaluated.",
+      "scope_and_credit": "This is the standard incidence Möbius definition used in the source, where the interval coefficients appear in Section 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph without edges has only the bottom as a maximal partition, so the polynomial is one, including for the empty graph.",
+      "clause": "mobius-symmetric-function",
+      "conclusion": "The polynomial is precisely the zero specialization of the authors’ Möbius symmetric function, with the same interval coefficient for each surviving term.",
+      "definitions": "A maximal partition has the component blocks. Its monomial exponent at a color is the sum of that color’s weights over those blocks.",
+      "dependencies": "Propositions 5.2 and 5.3 account for the maximal intervals. Section 5.2 identifies the finite specialization on page 32.",
+      "hypotheses": "Only finite weights in the retained coordinates survive the specialization. Coordinatewise domination gives zero discarded weights on their lower intervals.",
+      "nonvacuity": "A maximal partition always exists by taking the component blocks and putting each block’s total weight in a retained coordinate.",
+      "quantifiers": "The sum includes every weighted partition over the connected components, with a product over all retained variables for each term.",
+      "scope_and_credit": "The Möbius symmetric function is the authors’ invariant on pages 31 and 32. All components contribute, including isolated vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the only multiplicity vector is zero and its elementary product is one. For positive degree a partition into ones is always represented.",
+      "clause": "elementary-positivity",
+      "conclusion": "Multiplying the Möbius polynomial by minus one to the degree gives the integer polynomial sum of the elementary products with nonnegative coefficients.",
+      "definitions": "A multiplicity at index i counts parts of size one more than i. Each elementary polynomial sums products over subsets of the requested size.",
+      "dependencies": "The degree is at most the vertex count. Distinct monomial symmetric basis elements remain independent after retaining one more variable than that count.",
+      "hypotheses": "The degree is the vertex count minus the component count. Each part size and each multiplicity of a partition of that degree fits the given bounds.",
+      "nonvacuity": "The equality is an actual identity with a common witness for all coefficients, so an elementary coefficient of negative sign would invalidate it.",
+      "quantifiers": "After choosing an arbitrary graph, the statement quantifies existentially over one family of natural coefficients for all partitions of its degree.",
+      "scope_and_credit": "This is the first assertion of Conjecture 6.21. The graph difference of its second assertion has a separate source statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty partition gives the unit product. Factors with zero multiplicity contribute one regardless of their part size.",
+      "clause": "elementary-basis",
+      "conclusion": "Specialization carries each elementary basis product to the polynomial used in the target and reflects equality in the relevant homogeneous degree.",
+      "definitions": "Products of elementary symmetric functions indexed by partitions of the degree form the degree component of the integral symmetric function ring.",
+      "dependencies": "Injection follows from distinct exponent partitions of the monomial symmetric functions of fixed degree. The integral elementary basis preserves integrality.",
+      "hypotheses": "The restriction keeps at least as many variables as the degree, and each partition has length at most the degree.",
+      "nonvacuity": "The multiplicity filter contains each integer partition of the degree exactly once, as is seen by listing its parts by size.",
+      "quantifiers": "The subset sum is defined for each natural degree and the elementary product includes every allowed part size at its encoded multiplicity.",
+      "scope_and_credit": "The elementary basis expansion expresses the nonnegative coefficients specified by the authors on page 7 and in the conjecture on page 49.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ce70936544657786a7117c65639d7a45888ac80d8ae9947efefb84398916b36",
+  "repository": "lean4human/L4H-20261211-032407-F791-SignedMobiusSymmetricFunctionElementaryPositivity",
+  "reviewer_operation": "site-review-ESNcTQacI3cxwCbNRKoZighD1qMYhEvQVTOeHbj9r5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version states the complete claim in Conjecture 6.21 part one on page 49, with the weighted bond poset and Möbius symmetric function defined in Sections 5.1 and 5.2. The clauses account for arbitrary finite simple graphs, component count, connected weighted partitions, the refinement order, the bottom and maximal elements, the incidence coefficients and the signed elementary expansion. In the paper the polynomial in finitely many retained variables is obtained by setting the others to zero. Its homogeneous degree is the vertex count minus the component count. Since the retained variable count exceeds the degree, the monomial symmetric functions indexed by distinct partitions of that degree remain linearly independent, so the finite and original expansion conditions are equivalent. The original authors prove the chordal case. The separately numbered subgraph difference and the complete graph equal-color question have their own scopes.",
+  "source_digest": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23",
+  "target_id": "proposition"
+}
