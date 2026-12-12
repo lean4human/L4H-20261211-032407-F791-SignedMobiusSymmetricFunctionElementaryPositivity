@@ -39,16 +39,16 @@ def wishpool_target_prop : Prop := by
             else -(Finset.sum (partitions.filter fun q => q ≠ p ∧ below q p) previous))
       let maximalPartitions : Finset WeightedPartition :=
         partitions.filter fun p => p.image Prod.fst = components
-      let variable (color : Color) : ColorPolynomial := MvPolynomial.X color
+      let colorVariable (color : Color) : ColorPolynomial := MvPolynomial.X color
       let mobiusPolynomial : ColorPolynomial :=
         Finset.sum maximalPartitions fun p =>
           MvPolynomial.C (mobius n p) *
             Finset.prod Finset.univ (fun color : Color =>
-              variable color ^ (Finset.sum p fun block => (block.2 color).val))
+              colorVariable color ^ (Finset.sum p fun block => (block.2 color).val))
 
       let degree := n - components.card
       let elementary (j : ℕ) : ColorPolynomial :=
-        Finset.sum ((Finset.univ : Finset Color).powersetCard j) (fun s => s.prod variable)
+        Finset.sum ((Finset.univ : Finset Color).powersetCard j) (fun s => s.prod colorVariable)
       -- The value at index i counts parts of size i.val + 1.
       let multiplicities : Finset Weight :=
         Finset.univ.filter fun m =>

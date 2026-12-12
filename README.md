@@ -22,6 +22,23 @@ M_G(\mathbf{x})=\sum_{\pi\in\operatorname{Max}(\Pi_G^\infty)}
 $$
 where $\mu$ is the incidence Möbius function and $\mathbf{x}^\nu=\prod_{i\ge 1}x_i^{\nu(i)}$. For $\lambda=(\lambda_1,\ldots,\lambda_\ell)$, use $e_\lambda=\prod_{j=1}^{\ell}e_{\lambda_j}$, where $e_s$ is the elementary symmetric function of degree $s$. The empty product is one.
 
+## Source attribution
+
+Authors: Rafael S. González D’León, Michelle L. Wachs
+
+Location: Conjecture 6.21, part 1, on page 49 of the first arXiv version. The Möbius symmetric function is defined in Section 5.2 on pages 31 and 32.
+
+Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in Corollary 6.19.
+
+Previous manuscript commit: `ff70f2ecb81b0bc9461038fa2b4a267009ca0ae6`
+
+## 中文题面
+
+任取有限简单图 $G$，设它有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。对 $d$ 的每个整数分拆 $\lambda$，存在系数 $c_\lambda\in\mathbb{Z}_{\ge 0}$，使这些系数满足
+$$
+(-1)^d M_G(\mathbf{x})=\sum_{\lambda\vdash d} c_\lambda e_\lambda(\mathbf{x}).
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
