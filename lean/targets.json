@@ -24,6 +24,30 @@
           "value": "该猜想询问弦图上已证的初等对称函数基底正性是否可推广到所有有限图。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and edgeless graphs have degree zero, where the unique maximal weighted partition is the bottom and the empty elementary product equals one. The source also includes disconnected graphs of positive degree.",
+        "correspondence": {
+          "conclusion": "For each graph a family of natural-number coefficients on the partitions of the vertex count minus the component count gives the signed polynomial as an exact elementary basis sum over the integers.",
+          "correspondence": "The weighted refinement order makes the finite-color maximal intervals identical to the corresponding infinite-color intervals. Degree bounds and the monomial symmetric basis imply that specializing to one more variable than vertices is injective in the relevant homogeneous degree.",
+          "definitions": "Sections 5.1 and 5.2 define the weighted refinement poset and the maximal-element Möbius sum. Equation 2.1 gives the incidence recurrence. The elementary basis is the product basis indexed by integer partitions described in Section 5.4.",
+          "hypotheses": "The sole graph domain is finite simple graphs, with arbitrary vertex and component counts. The component count is determined by reachability, and finite graphs can be relabeled by the finite ordinal of their vertex count.",
+          "reviewer": "site-review-_SrlkmCf7d-VZ9nDlZFx_M-Wnm5IaXB3jGbsGW1q0-w",
+          "scope": "The source is the single-graph claim in the first part of Conjecture 6.21. The paragraph after Theorem 7.2 on page 55 gives an equivalent universal formulation. Corollary 6.19 establishes the chordal case.",
+          "source_statement": "The first part of Conjecture 6.21 on page 49 asks for elementary positivity of the signed Möbius symmetric function of every finite graph."
+        },
+        "dependencies": "The target defines the weighted order, incidence recurrence, polynomial and elementary expansion from Mathlib objects. Its textual correspondence uses the paper’s finite-variable specialization and injectivity on each relevant homogeneous degree.",
+        "domains": "Vertices range over all finite ordinals. Block coordinates are nonnegative integers bounded by the number of vertices. The polynomial coefficients lie in the integers, and proposed elementary coefficients are natural numbers.",
+        "evidence": {
+          "audit_sha256": "2b84618541cb8b6f89d6f42bd54975902be0661e16f5a36f75e6049d48dd5c25",
+          "owner_pull_request": 2,
+          "proposal_sha256": "41b007fac3d7168758402232508dd9a99491427d7b38c82a5cfed10d16cfcfe6"
+        },
+        "nonvacuity": "A graph consisting of two adjacent vertices has degree one, with a nonzero signed Möbius polynomial and an actual elementary coefficient to determine.",
+        "preparer": "site-publication-b946419c7c6b3452487a4d733c9523c81200d27c",
+        "reviewer": "site-review-_SrlkmCf7d-VZ9nDlZFx_M-Wnm5IaXB3jGbsGW1q0-w",
+        "source_sha256": "9ef0f1eaf55f1f9b426a910e950dc085c25b8df1dc4a43006880b96e31f94bea",
+        "target_digest": "11ecfeccd4d7fdd38ad12f7ecb46e92449e518914bfcca815834c44704844d2d"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "b946419c7c6b3452487a4d733c9523c81200d27c",
         "sha256": "9ef0f1eaf55f1f9b426a910e950dc085c25b8df1dc4a43006880b96e31f94bea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11ecfeccd4d7fdd38ad12f7ecb46e92449e518914bfcca815834c44704844d2d"
     }
   }
