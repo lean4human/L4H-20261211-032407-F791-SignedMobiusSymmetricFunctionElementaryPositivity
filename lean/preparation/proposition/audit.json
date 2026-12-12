@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero vertices the component collection is empty. For an edgeless graph every vertex is a separate component.",
+      "clause": "finite-graph",
+      "conclusion": "The component count is taken from the graph, so the later degree binding uses the vertex count minus the number of components.",
+      "definitions": "Reachability classes, represented as finite sets of vertices, are exactly the connected components counted by the manuscript.",
+      "dependencies": "The vertex relabeling sends blocks, weights, reachability and refinement to their counterparts, preserving the resulting incidence sum.",
+      "hypotheses": "Finite simple graphs admit relabeling by the finite ordinal of their size, and the weighted partition construction is invariant under this relabeling.",
+      "nonvacuity": "An edge and an isolated vertex form a permitted graph with two distinct reachability classes and positive degree.",
+      "quantifiers": "The leading universal binders range over every natural vertex count and every simple graph on its finite ordinal.",
+      "scope_and_credit": "The whole finite graph domain comes from the original authors’ first part of Conjecture 6.21, with the chordal condition confined to Corollary 6.19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks necessarily have zero weight. The empty vertex set gives the empty weighted partition.",
+      "clause": "weighted-partitions",
+      "conclusion": "The enumeration captures exactly the finite-color weighted bond poset of the graph as defined in Section 5.1.",
+      "definitions": "Coverage, nonempty connected induced blocks and disjointness give a partition. The coordinate sum gives a weak composition of the block size minus one.",
+      "dependencies": "Connected induced subgraphs and finite-set disjointness enforce the structural conditions. Proposition 5.3 allows zero extension of the color alphabet.",
+      "hypotheses": "Every coordinate of a valid block weight is at most its total weight, so the finite coordinate bound represents every allowed entry.",
+      "nonvacuity": "The partition into singletons meets coverage, disjointness and the weight condition for every graph.",
+      "quantifiers": "The filters quantify over every vertex and every candidate block of each finite set of weighted blocks.",
+      "scope_and_credit": "The connected-block construction and weak compositions are those of González D’León and Wachs in Section 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the underlying partitions agree, the fixed total weights force coordinate equality under comparison.",
+      "clause": "refinement",
+      "conclusion": "The upper weight bounds each merged lower weight, giving the order in the direction stated by the source.",
+      "definitions": "Block inclusion gives refinement. The sum on lower blocks contained in each upper block gives the merged weight in each coordinate.",
+      "dependencies": "Coordinatewise dominance follows the weak composition comparison in Section 5.1. Zero upper coordinates force the same zeros throughout lower intervals.",
+      "hypotheses": "Coverage and disjointness put each lower block in a unique upper block whenever the refinement condition holds.",
+      "nonvacuity": "Two joined singleton vertices of weight zero lie below each admissibly weighted two-vertex connected block.",
+      "quantifiers": "For each lower block the relation asks for an upper block containing it, and for each upper block it checks every color.",
+      "scope_and_credit": "The refinement and weight dominance requirements reproduce the order defined by the two original authors on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty or edgeless graph the bottom is also the unique maximal partition. The color set is nonempty even at zero vertices.",
+      "clause": "extremal-partitions",
+      "conclusion": "The bottom and maximal filters recover the start and endpoints of the paper’s maximal intervals.",
+      "definitions": "The bottom has one zero-weight singleton for each vertex. A maximal partition has exactly the reachability classes as its blocks.",
+      "dependencies": "Proposition 5.2 splits the poset over connected components. The maximal block weights in a component are all weak compositions of its size minus one.",
+      "hypotheses": "If a component contains two or more blocks, graph connectivity supplies an edge between two blocks. Merge those blocks and add a unit coordinate to the sum of their weights.",
+      "nonvacuity": "Every component can assign its size minus one entirely to the first color, so maximal weighted partitions exist.",
+      "quantifiers": "The minimum enumerates every vertex once. The maximal-element filter accepts every valid weight assignment on the partition into graph components.",
+      "scope_and_credit": "The minimum and maximal elements come from Section 5.1 and provide the summation range for the first part of Conjecture 6.21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero is the bottom, with value one even at iteration zero. Every rank-one interval has the bottom as its only strict predecessor.",
+      "clause": "incidence-mobius",
+      "conclusion": "Induction on the rank, given by the number of vertices minus the number of blocks, shows that iteration through the vertex count stabilizes at the incidence value.",
+      "definitions": "The bottom value is one. The update is the negative sum of earlier values on the strict lower interval, as in Equation 2.1.",
+      "dependencies": "The recurrence depends on the strict lower interval. A finite-color maximum has the same lower interval after zero-padding weights in the infinite-color poset.",
+      "hypotheses": "Strict comparison increases rank upward because equal underlying partitions and coordinate dominance force equal weighted partitions.",
+      "nonvacuity": "A connected two-vertex block has rank one, so the first update yields negative one for its incidence value.",
+      "quantifiers": "At each positive iteration and for each valid partition above bottom the recurrence sums over every strict lower partition.",
+      "scope_and_credit": "The construction instantiates the standard Möbius recursion quoted by González D’León and Wachs in Equation 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero all block weights vanish, every exponent is zero, and the contribution of the bottom is the constant one.",
+      "clause": "mobius-symmetric-function",
+      "conclusion": "The resulting multivariate polynomial is the finite-variable evaluation of the Möbius symmetric function in Section 5.2.",
+      "definitions": "The exponent of each variable is the sum of its weight coordinates across the blocks. The incidence value enters as an integer coefficient.",
+      "dependencies": "Equation 2.1 and Proposition 5.3 identify the retained incidence coefficients. Section 5.2 gives the finite-variable specialization formula.",
+      "hypotheses": "The source’s discarded variables are specialized to zero. Maximal partitions with positive discarded exponents contribute zero under specialization.",
+      "nonvacuity": "With one edge, each maximum has one exponent equal to one and contributes that color variable with coefficient negative one.",
+      "quantifiers": "The sum runs over all maximal partitions of the specialized poset, and the inner product runs over all retained colors.",
+      "scope_and_credit": "The polynomial is the one defined by both original authors on pages 31 and 32 and used in their first claim in Conjecture 6.21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the only multiplicity is everywhere zero, so the basis element is the empty product one.",
+      "clause": "elementary-basis",
+      "conclusion": "Grouping equal part sizes into powers gives exactly the elementary basis product indexed by the corresponding integer partition.",
+      "definitions": "A subset contributes its squarefree variable product, and each multiplicity specifies the number of elementary factors of the corresponding size.",
+      "dependencies": "Section 5.4 describes the elementary basis indexed by partitions. Its specialization uses squarefree subsets of the retained variables.",
+      "hypotheses": "The degree is bounded by the number of vertices. Both a part size and its multiplicity are bounded by that degree.",
+      "nonvacuity": "In degree one the only multiplicity encodes a single part of size one and gives the sum of the retained variables.",
+      "quantifiers": "The elementary sum ranges over every subset of colors of the chosen size. Multiplicity functions range over all partitions of the degree.",
+      "scope_and_credit": "This is the elementary symmetric function basis referred to by both authors in the first part of Conjecture 6.21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign is positive in degree zero, and the unique empty-partition coefficient can be one for an edgeless or empty graph.",
+      "clause": "signed-expansion",
+      "conclusion": "The target is the positive assertion that the signed Möbius polynomial equals its elementary expansion with nonnegative coefficients. Injectivity lifts the specialized equality to the source symmetric functions.",
+      "definitions": "Natural-number coefficients embedded into the integers express nonnegative integer elementary basis coefficients. The exponent of the sign is the homogeneous degree.",
+      "dependencies": "The equality uses the integral symmetric function bases and the finite-variable specialization of Section 5.2. Any coefficient function on valid partitions extends to the remaining encodings.",
+      "hypotheses": "The number of retained variables exceeds the degree. A degree partition has length at most that degree, so the monomial symmetric basis remains linearly independent after specialization.",
+      "nonvacuity": "Graphs with edges give positive-degree cases, so both the sign and the indexed family are substantive parts of the assertion.",
+      "quantifiers": "After the universal graph binders the existential coefficient binder supplies a single family valid simultaneously for all partitions of that graph’s degree.",
+      "scope_and_credit": "González D’León and Wachs pose this universal claim in Conjecture 6.21 part one. The two-graph difference in part two is separately posed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41b007fac3d7168758402232508dd9a99491427d7b38c82a5cfed10d16cfcfe6",
+  "repository": "lean4human/L4H-20261211-032407-F791-SignedMobiusSymmetricFunctionElementaryPositivity",
+  "reviewer_operation": "site-review-_SrlkmCf7d-VZ9nDlZFx_M-Wnm5IaXB3jGbsGW1q0-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript covers every finite simple graph and the single-graph elementary positivity assertion of Conjecture 6.21 part one, including the weighted order, maximal partitions, incidence coefficients, sign, degree, and basis expansion. The finite-color maximal intervals give exactly the retained coefficients, and the degree bound makes the specialization injective. The first part is posed on page 49 and restated equivalently on page 55. The chordal case and computational checks are credited with their stated scopes.",
+  "source_digest": "9ef0f1eaf55f1f9b426a910e950dc085c25b8df1dc4a43006880b96e31f94bea",
+  "target_id": "proposition"
+}
