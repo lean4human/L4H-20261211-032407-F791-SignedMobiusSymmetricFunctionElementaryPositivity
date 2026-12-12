@@ -24,6 +24,30 @@
           "value": "该猜想询问弦图上已证的初等对称函数基底正性是否可推广到所有有限图。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and every edgeless graph have degree zero and a unique empty partition of the degree. Each component of a disconnected graph contributes to the degree and to the maximal partitions.",
+        "correspondence": {
+          "conclusion": "For each graph there is a single family of nonnegative integer coefficients giving the elementary basis expansion of its signed Möbius symmetric function.",
+          "correspondence": "The finite color poset gives the paper’s zero specialization. Retaining more variables than the homogeneous degree makes specialization injective on that degree.",
+          "definitions": "The target constructs connected weighted partitions, refinement with weight dominance, incidence Möbius coefficients and elementary polynomials.",
+          "hypotheses": "The input is an arbitrary finite simple graph. The number of connected components determines the sign and the homogeneous degree.",
+          "reviewer": "site-review-ESNcTQacI3cxwCbNRKoZighD1qMYhEvQVTOeHbj9r5w",
+          "scope": "The target covers Conjecture 6.21 part one. Part two adds a subgraph comparison and page 55 gives an equivalent all-graph formulation of part one.",
+          "source_statement": "Conjecture 6.21 part one asks for elementary positivity of the signed Möbius symmetric function of every finite graph."
+        },
+        "dependencies": "The translation uses Mathlib finite graphs and multivariate polynomials, the authors’ finite specialization formula and the standard integral symmetric function bases.",
+        "domains": "Natural vertex counts and simple graphs on finite ordinals encode all finite simple graphs up to relabeling. Polynomials have integer coefficients and finitely many variables.",
+        "evidence": {
+          "audit_sha256": "c5e4e2ac8e6bcd64c0fe23f45fd37eb9814d40d2dcbb007b5d0898b3a36ea386",
+          "owner_pull_request": 3,
+          "proposal_sha256": "8ce70936544657786a7117c65639d7a45888ac80d8ae9947efefb84398916b36"
+        },
+        "nonvacuity": "The quantification includes nonchordal graphs with positive degree. The sum ranges over every partition of that degree, so the equality detects the sign of every elementary coefficient.",
+        "preparer": "site-publication-8383747dbc69849c1f36054f9b88d1f940180760",
+        "reviewer": "site-review-ESNcTQacI3cxwCbNRKoZighD1qMYhEvQVTOeHbj9r5w",
+        "source_sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23",
+        "target_digest": "5c135439ae50c5f8d4e610fddecdc684bb22540954254a225f9d983caaafe89c"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "8383747dbc69849c1f36054f9b88d1f940180760",
         "sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c135439ae50c5f8d4e610fddecdc684bb22540954254a225f9d983caaafe89c"
     }
   }

@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite simple graph $G$ with $n$ vertices and $k$ connected components, let $d=n-k$.",
+      "id": "finite-graphs",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Color := Fin (n + 1)\n      let Weight := Color → Fin (n + 1)\n      let WeightedBlock := Finset (Fin n) × Weight\n      let WeightedPartition := Finset WeightedBlock\n      let ColorPolynomial := MvPolynomial Color ℤ\n\n      let components : Finset (Finset (Fin n)) :=\n        Finset.univ.filter fun block =>\n          ∃ v ∈ block, ∀ w : Fin n, w ∈ block ↔ G.Reachable v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the weighted bond poset $\\Pi_G^\\infty$, each block $B$ induces a connected subgraph of $G$ and carries a finitely supported sequence $\\nu_B$ of nonnegative integers with sum $|B|-1$.",
+      "id": "weighted-partitions",
+      "lean_fragment": "      let partitions : Finset WeightedPartition :=\n        Finset.univ.filter fun p =>\n          (∀ v : Fin n, ∃ block ∈ p, v ∈ block.1) ∧\n          (∀ block ∈ p,\n            block.1.Nonempty ∧\n            (G.induce (↑block.1 : Set (Fin n))).Connected ∧\n            (Finset.sum Finset.univ fun color : Color => (block.2 color).val) =\n              block.1.card - 1) ∧\n          (∀ a ∈ p, ∀ b ∈ p, a ≠ b → Disjoint a.1 b.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighted partition lies below another if its underlying partition refines the other and, coordinate by coordinate, each upper block's weight dominates the sum of the weights of the lower blocks it contains.",
+      "id": "weighted-order",
+      "lean_fragment": "      let below (lower upper : WeightedPartition) : Prop :=\n        (∀ a ∈ lower, ∃ b ∈ upper, a.1 ⊆ b.1) ∧\n        (∀ b ∈ upper, ∀ color : Color,\n          (Finset.sum (lower.filter fun a => a.1 ⊆ b.1) fun a => (a.2 color).val) ≤\n            (b.2 color).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bottom $\\hat 0$ is the partition into singletons with zero weights.",
+      "id": "bottom-and-mobius",
+      "lean_fragment": "      let bottom : WeightedPartition :=\n        Finset.univ.image fun v : Fin n => ({v}, fun _ => 0)\n      let below (lower upper : WeightedPartition) : Prop :=\n        (∀ a ∈ lower, ∃ b ∈ upper, a.1 ⊆ b.1) ∧\n        (∀ b ∈ upper, ∀ color : Color,\n          (Finset.sum (lower.filter fun a => a.1 ⊆ b.1) fun a => (a.2 color).val) ≤\n            (b.2 color).val)\n\n      -- The iteration stabilizes at each partition by its rank.\n      let mobius : ℕ → WeightedPartition → ℤ :=\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1\n            else -(Finset.sum (partitions.filter fun q => q ≠ p ∧ below q p) previous))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements have the connected components of $G$ as their underlying blocks.\n\nThe Möbius symmetric function is\n$$\nM_G(\\mathbf{x})=\\sum_{\\pi\\in\\operatorname{Max}(\\Pi_G^\\infty)}\n\\mu_{\\Pi_G^\\infty}(\\hat 0,\\pi)\\,\\mathbf{x}^{\\sum_{B\\in\\pi}\\nu_B},\n$$\nwhere $\\mu$ is the incidence Möbius function and $\\mathbf{x}^\\nu=\\prod_{i\\ge 1}x_i^{\\nu(i)}$.",
+      "id": "mobius-symmetric-function",
+      "lean_fragment": "      let maximalPartitions : Finset WeightedPartition :=\n        partitions.filter fun p => p.image Prod.fst = components\n      let colorVariable (color : Color) : ColorPolynomial := MvPolynomial.X color\n      let mobiusPolynomial : ColorPolynomial :=\n        Finset.sum maximalPartitions fun p =>\n          MvPolynomial.C (mobius n p) *\n            Finset.prod Finset.univ (fun color : Color =>\n              colorVariable color ^ (Finset.sum p fun block => (block.2 color).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite simple graph $G$ with $n$ vertices and $k$ connected components, let $d=n-k$. For each integer partition $\\lambda$ of $d$, there is a coefficient $c_\\lambda\\in\\mathbb{Z}_{\\ge 0}$, and these coefficients satisfy\n$$\n(-1)^d M_G(\\mathbf{x})=\\sum_{\\lambda\\vdash d} c_\\lambda e_\\lambda(\\mathbf{x}).\n$$\n",
+      "id": "elementary-positivity",
+      "lean_fragment": "      let degree := n - components.card\n      let elementary (j : ℕ) : ColorPolynomial :=\n        Finset.sum ((Finset.univ : Finset Color).powersetCard j) (fun s => s.prod colorVariable)\n      -- The value at index i counts parts of size i.val + 1.\n      let multiplicities : Finset Weight :=\n        Finset.univ.filter fun m =>\n          (Finset.sum Finset.univ fun i : Color => (i.val + 1) * (m i).val) = degree\n      ∃ coefficient : Weight → ℕ,\n        (-1 : ColorPolynomial) ^ degree * mobiusPolynomial =\n          Finset.sum multiplicities fun m =>\n            (MvPolynomial.C (coefficient m : ℤ) : ColorPolynomial) *\n              Finset.prod Finset.univ (fun i : Color => elementary (i.val + 1) ^ (m i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda=(\\lambda_1,\\ldots,\\lambda_\\ell)$, use $e_\\lambda=\\prod_{j=1}^{\\ell}e_{\\lambda_j}$, where $e_s$ is the elementary symmetric function of degree $s$. The empty product is one.",
+      "id": "elementary-basis",
+      "lean_fragment": "      let degree := n - components.card\n      let elementary (j : ℕ) : ColorPolynomial :=\n        Finset.sum ((Finset.univ : Finset Color).powersetCard j) (fun s => s.prod colorVariable)\n      -- The value at index i counts parts of size i.val + 1.\n      let multiplicities : Finset Weight :=\n        Finset.univ.filter fun m =>\n          (Finset.sum Finset.univ fun i : Color => (i.val + 1) * (m i).val) = degree\n      ∃ coefficient : Weight → ℕ,\n        (-1 : ColorPolynomial) ^ degree * mobiusPolynomial =\n          Finset.sum multiplicities fun m =>\n            (MvPolynomial.C (coefficient m : ℤ) : ColorPolynomial) *\n              Finset.prod Finset.univ (fun i : Color => elementary (i.val + 1) ^ (m i).val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8383747dbc69849c1f36054f9b88d1f940180760",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the signed Möbius symmetric function as a nonnegative integer combination of elementary basis elements, using a faithful finite variable specialization.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in the corollary on elementary positivity for chordal graphs.",
+      "motivation": "The authors ask whether the elementary basis positivity established for chordal graphs extends to every finite simple graph.",
+      "statement": "For every finite simple graph $G$ with $n$ vertices and $k$ connected components, let $d=n-k$. For each integer partition $\\lambda$ of $d$, there is a coefficient $c_\\lambda\\in\\mathbb{Z}_{\\ge 0}$, and these coefficients satisfy\n$$\n(-1)^d M_G(\\mathbf{x})=\\sum_{\\lambda\\vdash d} c_\\lambda e_\\lambda(\\mathbf{x}).\n$$",
+      "title": "Elementary positivity of the signed Möbius symmetric function of a graph"
+    },
+    "zh": {
+      "contribution": "形式化通过保留足够多的变量忠实表达同次齐次对称函数的等式，要求带符号的莫比乌斯对称函数在初等基底中的系数为非负整数。",
+      "credit": "拉斐尔·冈萨雷斯·德莱昂与米歇尔·瓦克斯提出该猜想，并在原文关于初等正性的推论中证明了弦图情形。",
+      "motivation": "原作者已证明弦图的带符号莫比乌斯对称函数在初等基底中具有非负系数，并询问这一结论能否推广到任意有限简单图。",
+      "statement": "任取有限简单图 $G$，设它有 $n$ 个顶点和 $k$ 个连通分量，并令 $d=n-k$。对 $d$ 的每个整数分拆 $\\lambda$，存在系数 $c_\\lambda\\in\\mathbb{Z}_{\\ge 0}$，使这些系数满足\n$$\n(-1)^d M_G(\\mathbf{x})=\\sum_{\\lambda\\vdash d} c_\\lambda e_\\lambda(\\mathbf{x}).\n$$",
+      "title": "图的带符号莫比乌斯对称函数的初等正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032407-F791-SignedMobiusSymmetricFunctionElementaryPositivity",
+  "review_scope": {
+    "boundary_cases": "The empty graph and every edgeless graph have degree zero and a unique empty partition of the degree. Each component of a disconnected graph contributes to the degree and to the maximal partitions.",
+    "correspondence": {
+      "conclusion": "For each graph there is a single family of nonnegative integer coefficients giving the elementary basis expansion of its signed Möbius symmetric function.",
+      "correspondence": "The finite color poset gives the paper’s zero specialization. Retaining more variables than the homogeneous degree makes specialization injective on that degree.",
+      "definitions": "The target constructs connected weighted partitions, refinement with weight dominance, incidence Möbius coefficients and elementary polynomials.",
+      "hypotheses": "The input is an arbitrary finite simple graph. The number of connected components determines the sign and the homogeneous degree.",
+      "reviewer": "site-review-ESNcTQacI3cxwCbNRKoZighD1qMYhEvQVTOeHbj9r5w",
+      "scope": "The target covers Conjecture 6.21 part one. Part two adds a subgraph comparison and page 55 gives an equivalent all-graph formulation of part one.",
+      "source_statement": "Conjecture 6.21 part one asks for elementary positivity of the signed Möbius symmetric function of every finite graph."
+    },
+    "dependencies": "The translation uses Mathlib finite graphs and multivariate polynomials, the authors’ finite specialization formula and the standard integral symmetric function bases.",
+    "domains": "Natural vertex counts and simple graphs on finite ordinals encode all finite simple graphs up to relabeling. Polynomials have integer coefficients and finitely many variables.",
+    "nonvacuity": "The quantification includes nonchordal graphs with positive degree. The sum ranges over every partition of that degree, so the equality detects the sign of every elementary coefficient.",
+    "preparer": "site-publication-8383747dbc69849c1f36054f9b88d1f940180760",
+    "reviewer": "site-review-ESNcTQacI3cxwCbNRKoZighD1qMYhEvQVTOeHbj9r5w",
+    "source_sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23",
+    "target_digest": "5c135439ae50c5f8d4e610fddecdc684bb22540954254a225f9d983caaafe89c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Conjecture 6.21, part 1, on page 49 of the first arXiv version. The Möbius symmetric function is defined in Section 5.2 on pages 31 and 32.",
+    "path": "README.md",
+    "prior_credit": "Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in Corollary 6.19.",
+    "revision": "8383747dbc69849c1f36054f9b88d1f940180760",
+    "sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23"
+  },
+  "source_digest": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23",
+  "sources": {
+    "README.md": {
+      "sha256": "52af4248b2fa51252da3924299a52096dd8f580cb392b5612fe89513746b1c23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let Color := Fin (n + 1)\n      let Weight := Color → Fin (n + 1)\n      let WeightedBlock := Finset (Fin n) × Weight\n      let WeightedPartition := Finset WeightedBlock\n      let ColorPolynomial := MvPolynomial Color ℤ\n\n      let components : Finset (Finset (Fin n)) :=\n        Finset.univ.filter fun block =>\n          ∃ v ∈ block, ∀ w : Fin n, w ∈ block ↔ G.Reachable v w\n      let partitions : Finset WeightedPartition :=\n        Finset.univ.filter fun p =>\n          (∀ v : Fin n, ∃ block ∈ p, v ∈ block.1) ∧\n          (∀ block ∈ p,\n            block.1.Nonempty ∧\n            (G.induce (↑block.1 : Set (Fin n))).Connected ∧\n            (Finset.sum Finset.univ fun color : Color => (block.2 color).val) =\n              block.1.card - 1) ∧\n          (∀ a ∈ p, ∀ b ∈ p, a ≠ b → Disjoint a.1 b.1)\n      let bottom : WeightedPartition :=\n        Finset.univ.image fun v : Fin n => ({v}, fun _ => 0)\n      let below (lower upper : WeightedPartition) : Prop :=\n        (∀ a ∈ lower, ∃ b ∈ upper, a.1 ⊆ b.1) ∧\n        (∀ b ∈ upper, ∀ color : Color,\n          (Finset.sum (lower.filter fun a => a.1 ⊆ b.1) fun a => (a.2 color).val) ≤\n            (b.2 color).val)\n\n      -- The iteration stabilizes at each partition by its rank.\n      let mobius : ℕ → WeightedPartition → ℤ :=\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1\n            else -(Finset.sum (partitions.filter fun q => q ≠ p ∧ below q p) previous))\n      let maximalPartitions : Finset WeightedPartition :=\n        partitions.filter fun p => p.image Prod.fst = components\n      let colorVariable (color : Color) : ColorPolynomial := MvPolynomial.X color\n      let mobiusPolynomial : ColorPolynomial :=\n        Finset.sum maximalPartitions fun p =>\n          MvPolynomial.C (mobius n p) *\n            Finset.prod Finset.univ (fun color : Color =>\n              colorVariable color ^ (Finset.sum p fun block => (block.2 color).val))\n\n      let degree := n - components.card\n      let elementary (j : ℕ) : ColorPolynomial :=\n        Finset.sum ((Finset.univ : Finset Color).powersetCard j) (fun s => s.prod colorVariable)\n      -- The value at index i counts parts of size i.val + 1.\n      let multiplicities : Finset Weight :=\n        Finset.univ.filter fun m =>\n          (Finset.sum Finset.univ fun i : Color => (i.val + 1) * (m i).val) = degree\n      ∃ coefficient : Weight → ℕ,\n        (-1 : ColorPolynomial) ^ degree * mobiusPolynomial =\n          Finset.sum multiplicities fun m =>\n            (MvPolynomial.C (coefficient m : ℤ) : ColorPolynomial) *\n              Finset.prod Finset.univ (fun i : Color => elementary (i.val + 1) ^ (m i).val)\n",
+    "state": "preparing",
+    "target_digest": "5c135439ae50c5f8d4e610fddecdc684bb22540954254a225f9d983caaafe89c"
+  },
+  "target_id": "proposition"
+}
