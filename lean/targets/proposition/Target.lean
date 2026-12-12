@@ -56,5 +56,5 @@ def wishpool_target_prop : Prop := by
       ∃ coefficient : Weight → ℕ,
         (-1 : ColorPolynomial) ^ degree * mobiusPolynomial =
           Finset.sum multiplicities fun m =>
-            MvPolynomial.C (coefficient m : ℤ) *
+            (MvPolynomial.C (coefficient m : ℤ) : ColorPolynomial) *
               Finset.prod Finset.univ (fun i : Color => elementary (i.val + 1) ^ (m i).val)
