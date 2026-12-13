@@ -24,6 +24,30 @@
           "value": "该猜想询问弦图上已证的初等对称函数基底正性是否可推广到所有有限图。"
         }
       },
+      "review": {
+        "boundary_cases": "For n equal to zero there are no components, the bottom is the only maximal partition, and the signed Möbius polynomial and the sole elementary term are both one. Edgeless graphs also have degree zero. Disconnected graphs use all components and isolated vertices are singleton blocks.",
+        "correspondence": {
+          "conclusion": "For each graph there is a simultaneous family of natural coefficients indexed by the integer partitions of n minus the component count, giving the signed elementary expansion over the integer coefficient ring.",
+          "correspondence": "Vertex relabeling and permutation of colors transport the entire weighted order. Specialization to n plus one variables preserves the supported lower intervals and captures every monomial shape in the degree in question, so the finite identity expresses the source identity.",
+          "definitions": "Sections 5.1 and 5.2, pages 28 to 32, supply the weighted bond poset and Möbius symmetric function, with the function definition on pages 31 and 32. The target enumerates connected weighted partitions, filters the component partitions, computes incidence values by rank, and defines elementary polynomials by subsets.",
+          "hypotheses": "All finite simple graphs are represented by graphs on Fin n. Block connectivity, partition coverage and disjointness, and exact nonnegative block weights are the defining conditions of the weighted bond poset.",
+          "reviewer": "site-review-khxwr_VA21gWFwrbfOR4hifjILFZJimF9JZbgNsJEt0",
+          "scope": "The registered assertion is part 1 only. The manuscript credits the authors with the conjecture and the chordal graph case in Corollary 6.19. The registration separately cites the paragraph following the proof of Theorem 7.2 on page 55. The Chinese topic statement is in the manuscript and the Chinese definitions and attribution are supplied by admin.json.",
+          "source_statement": "The fixed registration is Conjecture 6.21, part 1, on page 49 of arXiv version 1 of Weighted Bond Posets and a New Chromatic Symmetric Function by Rafael S. González D’León and Michelle L. Wachs. Both registered statement translations occur verbatim in manuscript.md."
+        },
+        "dependencies": "Static inspection of the correction classes named in the brief confirms the intended types. Both MvPolynomial.C applications have result type ColorPolynomial and arguments in ℤ. The Finset universes in weight sums, monomial products, and elementary subsets are fixed by typed binders or an ascription. The recurrence sum uses a weighted-partition finset and a function to ℤ. The fixed inputs give the previous failure and correction classes through the task brief. They do not supply the original diagnostic text or a pre-fix target. The review establishes source correspondence at the submitted digest by static inspection.",
+        "domains": "A graph on n vertices uses Fin (n + 1) for both the color indices and individual bounded weight values. Valid block weights are at most n minus one when blocks exist. The total degree is at most n, so every part size and multiplicity is representable. Natural coefficients are embedded in the integer polynomial ring.",
+        "evidence": {
+          "audit_sha256": "3a7b67efc7cb4212c04337beaec2a5a450e9d8a9f6dfe028dcc9c8e55b7574ef",
+          "owner_pull_request": 4,
+          "proposal_sha256": "a5621763981de48df71f7ce0342394d490c0181b05d1cd7c0c6a19a26cef60cc"
+        },
+        "nonvacuity": "Every graph admits the bottom and a maximal weighted partition. There is always at least one color. Every admissible degree has an integer partition, including the empty partition at degree zero.",
+        "preparer": "site-publication-2f61dd91fb38cf8b63724c1c36f2f09236df9d9a",
+        "reviewer": "site-review-khxwr_VA21gWFwrbfOR4hifjILFZJimF9JZbgNsJEt0",
+        "source_sha256": "7d2ff91308d957783f91e3658b96716ff144e8348dad112c909ffdfb4d125fc3",
+        "target_digest": "dbfab009a376209730ae96c19b06e8c54ace6671452bae26743a99a891481639"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "2f61dd91fb38cf8b63724c1c36f2f09236df9d9a",
         "sha256": "7d2ff91308d957783f91e3658b96716ff144e8348dad112c909ffdfb4d125fc3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbfab009a376209730ae96c19b06e8c54ace6671452bae26743a99a891481639"
     }
   }
