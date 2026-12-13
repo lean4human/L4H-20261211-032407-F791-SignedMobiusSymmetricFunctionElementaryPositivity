@@ -42,7 +42,7 @@ def wishpool_target_prop : Prop := by
       let colorVariable (color : Color) : ColorPolynomial := MvPolynomial.X color
       let mobiusPolynomial : ColorPolynomial :=
         Finset.sum maximalPartitions fun p =>
-          MvPolynomial.C (mobius n p) *
+          (MvPolynomial.C (mobius n p) : ColorPolynomial) *
             Finset.prod Finset.univ (fun color : Color =>
               colorVariable color ^ (Finset.sum p fun block => (block.2 color).val))
 

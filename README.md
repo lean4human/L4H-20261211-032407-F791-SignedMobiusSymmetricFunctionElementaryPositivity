@@ -30,7 +30,7 @@ Location: Conjecture 6.21, part 1, on page 49 of the first arXiv version. The M�
 
 Rafael S. González D’León and Michelle L. Wachs posed the conjecture and proved the chordal graph case in Corollary 6.19.
 
-Previous manuscript commit: `b946419c7c6b3452487a4d733c9523c81200d27c`
+Previous manuscript commit: `8383747dbc69849c1f36054f9b88d1f940180760`
 
 ## 中文题面
 
